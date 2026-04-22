@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volvo Group · DxD · Self-Assessment</title>
+<style>
+/* VGDS: Volvo Novum typeface from cdn.designsystem.volvogroup.com */
+@font-face{font-family:"Volvo Novum";src:url("https://cdn.designsystem.volvogroup.com/2-4-0/fonts/volvo-novum/VolvoNovum3-Light.woff2");font-display:swap;font-weight:200}
+@font-face{font-family:"Volvo Novum";src:url("https://cdn.designsystem.volvogroup.com/2-4-0/fonts/volvo-novum/VolvoNovum3-SemiLight.woff2");font-display:swap;font-weight:300}
+@font-face{font-family:"Volvo Novum";src:url("https://cdn.designsystem.volvogroup.com/2-4-0/fonts/volvo-novum/VolvoNovum3-Regular.woff2");font-display:swap;font-weight:400}
+@font-face{font-family:"Volvo Novum";src:url("https://cdn.designsystem.volvogroup.com/2-4-0/fonts/volvo-novum/VolvoNovum3-Bold.woff2");font-display:swap;font-weight:700}
+</style>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+vcdk-theme-provider{display:flex;flex-direction:column;flex:1;height:100%;overflow:hidden;min-height:0}
+:root{
+  --bg:#ffffff;--bg2:#fafafa;--bg3:#f5f5f5;--bg4:#ebebeb;--bg5:#e0e0e0;
+  --brd:#e0e0e0;--brd2:#d0d0d0;--brd3:#a9a9a9;
+  --txt:#212121;--txt2:#575757;--txt3:#6b6b6b;
+  --acc:#2a609d;--acc-s:#d5e6ff;
+  --p-beg:#a05010;--p-beg-s:#ffe8cc;--p-beg-b:#ffd0a0;
+  --p-int:#177844;--p-int-s:#d8efde;--p-int-b:#b0e0c0;
+  --p-adv:#2a609d;--p-adv-s:#d5e6ff;--p-adv-b:#bfd6ff;
+  --p-exp:#5a3a8a;--p-exp-s:rgba(90,58,138,.14);--p-exp-b:rgba(90,58,138,.3);
+  --ai-ev:#8a5d10;--ai-ev-s:#fef3c7;
+  --ai-am:#2a609d;--ai-am-s:#dbeafe;
+  --ai-en:#1a7a66;--ai-en-s:#d1fae5;
+  --lvl1:#2a609d;--lvl2:#177844;--lvl3:#a05010;--lvl4:#6a3abf;
+  --ge:#575757;--uxd:#a05010;--uxr:#2a609d;--sd:#177844;
+  --r:8px;--r2:12px;
+}
+html{height:100%;background:var(--bg)}
+body{height:100%;background:var(--bg);color:var(--txt);font-family:'Volvo Novum',sans-serif;overflow:hidden;display:flex;flex-direction:column}
+
+/* HEADER */
+header{flex-shrink:0;padding:12px 20px 10px;border-bottom:1px solid var(--brd);background:var(--bg)}
+.hd-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.hd-logo{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.hd-org{font-size:11.5px;color:var(--txt3);letter-spacing:.1em;text-transform:uppercase;font-family:'Volvo Novum',sans-serif}
+.hd-title{font-size:13px;font-weight:600;color:var(--txt)}
+.hd-sub{font-size:12.5px;color:var(--txt3);margin-top:1px}
+.hd-meta{font-size:11.5px;color:var(--txt3);font-family:'Volvo Novum',sans-serif;line-height:1.7;text-align:right}
+.tab-row{display:flex;gap:0;margin-top:10px;border-bottom:1px solid var(--brd)}
+.tab{font-size:13px;padding:6px 14px;border:none;background:transparent;color:var(--txt3);cursor:pointer;font-family:'Volvo Novum',sans-serif;border-bottom:2px solid transparent;transition:all .12s;margin-bottom:-1px}
+.tab:hover{color:var(--txt2)}
+.tab.on{color:var(--txt);border-bottom-color:var(--acc)}
+
+/* MAIN */
+.main{flex:1;overflow:hidden;display:flex;min-height:0}
+.view{display:none;flex:1;flex-direction:column;overflow:hidden;min-height:0}
+.view.vis{display:flex}
+
+/* ═══ SELF-ASSESSMENT VIEW ═══ */
+.sa-layout{display:flex;flex:1;min-height:0;overflow:hidden}
+.sa-sidebar{width:260px;flex-shrink:0;border-right:1px solid var(--brd);overflow-y:auto;padding:12px 0}
+.sa-sidebar::-webkit-scrollbar{width:3px}
+.sa-sidebar::-webkit-scrollbar-thumb{background:var(--bg4)}
+.sa-section{margin-bottom:2px}
+.sa-disc-label{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-family:'Volvo Novum',sans-serif;padding:5px 14px;color:var(--txt3)}
+.sa-skill-btn{width:100%;text-align:left;padding:6px 14px;background:transparent;border:none;color:var(--txt2);cursor:pointer;font-size:14px;font-family:'Volvo Novum',sans-serif;transition:all .1s;display:flex;align-items:center;gap:8px;border-left:2px solid transparent}
+.sa-skill-btn:hover{background:var(--bg3);color:var(--txt)}
+.sa-skill-btn.sel{background:var(--bg4);color:var(--txt);border-left-color:var(--acc)}
+.sa-skill-btn.assessed{border-left-color:var(--p-int)}
+.sa-pill{font-size:11px;padding:1px 5px;border-radius:10px;font-family:'Volvo Novum',sans-serif;font-weight:600;flex-shrink:0;margin-left:auto}
+.sa-content{flex:1;overflow-y:auto;padding:18px 22px}
+.sa-content::-webkit-scrollbar{width:3px}
+.sa-content::-webkit-scrollbar-thumb{background:var(--bg4)}
+.sa-empty{display:flex;align-items:center;justify-content:center;height:100%;color:var(--txt3);font-size:14px;font-family:'Volvo Novum',sans-serif}
+
+/* Skill detail card */
+.sk-detail-head{margin-bottom:16px}
+.sk-detail-disc{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-family:'Volvo Novum',sans-serif;margin-bottom:4px}
+.sk-detail-name{font-size:18px;font-weight:700;color:var(--txt);letter-spacing:-.02em;margin-bottom:5px}
+.sk-detail-desc{font-size:14px;color:var(--txt2);line-height:1.6;margin-bottom:10px}
+.sk-detail-ai{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:3px 9px;border-radius:3px;font-family:'Volvo Novum',sans-serif;font-weight:600;margin-bottom:14px}
+
+/* Level picker */
+.level-picker-label{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-family:'Volvo Novum',sans-serif;color:var(--txt3);margin-bottom:8px}
+.level-cards{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:18px}
+.lv-card{border:1px solid var(--brd);border-radius:var(--r);padding:11px 12px;cursor:pointer;transition:all .15s;background:var(--bg3)}
+.lv-card:hover{border-color:var(--brd2);background:var(--bg4)}
+.lv-card.sel{border-color:var(--acc);background:var(--acc-s);box-shadow:0 0 0 1px var(--acc)}
+.lv-name{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-family:'Volvo Novum',sans-serif;margin-bottom:3px}
+.lv-card.l1 .lv-name{color:var(--lvl1)}.lv-card.l2 .lv-name{color:var(--lvl2)}
+.lv-card.l3 .lv-name{color:var(--lvl3)}.lv-card.l4 .lv-name{color:var(--lvl4)}
+.lv-theme{font-size:12.5px;color:var(--txt2);line-height:1.4;margin-bottom:6px}
+.lv-prof-expected{font-size:11.5px;font-family:'Volvo Novum',sans-serif;padding:2px 6px;border-radius:2px;display:inline-block}
+.prof-beg{background:var(--p-beg-s);color:var(--p-beg);border:1px solid var(--p-beg-b)}
+.prof-int{background:var(--p-int-s);color:var(--p-int);border:1px solid var(--p-int-b)}
+.prof-adv{background:var(--p-adv-s);color:var(--p-adv);border:1px solid var(--p-adv-b)}
+.prof-exp{background:var(--p-exp-s);color:var(--p-exp);border:1px solid var(--p-exp-b)}
+.prof-none{background:var(--bg4);color:var(--txt3);border:1px solid var(--brd)}
+
+/* Self-assessment section */
+.sa-block{background:var(--bg3);border:1px solid var(--brd);border-radius:var(--r2);padding:14px 16px;margin-bottom:14px}
+.sa-block-label{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-family:'Volvo Novum',sans-serif;color:var(--txt3);margin-bottom:10px}
+.sa-desc-box{font-size:14px;color:var(--txt2);line-height:1.6;padding:10px 12px;background:var(--bg4);border-radius:var(--r);margin-bottom:10px;border-left:2px solid var(--acc)}
+.prof-selector{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.prof-btn{font-size:12.5px;padding:5px 10px;border-radius:4px;border:1px solid var(--brd2);background:transparent;color:var(--txt2);cursor:pointer;font-family:'Volvo Novum',sans-serif;font-weight:500;transition:all .12s}
+.prof-btn:hover{border-color:var(--brd3);color:var(--txt)}
+.prof-btn.sel-beg{background:var(--p-beg-s);color:var(--p-beg);border-color:var(--p-beg-b)}
+.prof-btn.sel-int{background:var(--p-int-s);color:var(--p-int);border-color:var(--p-int-b)}
+.prof-btn.sel-adv{background:var(--p-adv-s);color:var(--p-adv);border-color:var(--p-adv-b)}
+.prof-btn.sel-exp{background:var(--p-exp-s);color:var(--p-exp);border-color:var(--p-exp-b)}
+
+/* Gap indicator */
+.gap-indicator{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:6px;margin-bottom:10px;font-size:14px}
+.gap-indicator.on-track{background:rgba(42,122,74,.12);border:1px solid rgba(42,122,74,.25);color:#0e7b5f}
+.gap-indicator.gap{background:rgba(176,96,32,.12);border:1px solid rgba(176,96,32,.25);color:#9a6400}
+.gap-indicator.strong{background:rgba(26,95,168,.12);border:1px solid rgba(26,95,168,.25);color:#2563eb}
+.gap-indicator.no-floor{background:var(--bg4);border:1px solid var(--brd2);color:var(--txt3)}
+
+/* AI readiness */
+.ai-block{background:var(--ai-am-s);border:1px solid rgba(59,111,232,.2);border-radius:var(--r);padding:12px 14px;margin-bottom:14px}
+.ai-block-label{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-family:'Volvo Novum',sans-serif;color:var(--ai-am);margin-bottom:7px}
+.ai-block.sig-ev{background:var(--ai-ev-s);border-color:rgba(184,112,32,.2)}
+.ai-block.sig-ev .ai-block-label{color:var(--ai-ev)}
+.ai-block.sig-en{background:var(--ai-en-s);border-color:rgba(42,171,148,.2)}
+.ai-block.sig-en .ai-block-label{color:var(--ai-en)}
+.ai-pulse-q{font-size:14px;color:var(--txt);font-weight:600;line-height:1.5;margin-bottom:8px}
+.ai-pulse-row{display:flex;gap:4px;flex-wrap:wrap}
+.ai-pulse-btn{font-size:12.5px;padding:5px 12px;border-radius:4px;border:1px solid var(--brd2);background:var(--bg);color:var(--txt3);cursor:pointer;font-family:'Volvo Novum',sans-serif;font-weight:500;transition:all .12s}
+.ai-pulse-btn:hover{border-color:var(--acc);color:var(--acc)}
+.ai-pulse-btn.sel-0{background:rgba(100,100,120,.1);border-color:rgba(100,100,120,.35);color:var(--txt2)}
+.ai-pulse-btn.sel-1{background:rgba(217,119,6,.12);border-color:rgba(217,119,6,.4);color:#b45309}
+.ai-pulse-btn.sel-2{background:rgba(5,150,105,.1);border-color:rgba(5,150,105,.35);color:#047857}
+.ai-pulse-btn.sel-3{background:rgba(37,99,235,.1);border-color:rgba(37,99,235,.35);color:#1d4ed8}
+.ai-pulse-context{font-size:13px;color:var(--txt3);line-height:1.4;margin-top:8px;font-style:italic}
+
+/* Notes area */
+
+/* PROFICIENCY TOOLTIPS */
+.prof-btn-wrap{position:relative;display:inline-block}
+.prof-btn-wrap .prof-tip{
+  visibility:hidden;opacity:0;
+  position:fixed;z-index:9999;
+  background:#ffffff;border:1px solid var(--brd);border-radius:8px;
+  padding:10px 12px;width:230px;
+  transition:opacity .15s ease;pointer-events:none;
+  box-shadow:0 4px 16px rgba(0,0,0,.12)
+}
+.prof-btn-wrap:hover .prof-tip{/* positioned via JS */}
+.prof-tip::after{
+  content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  border:5px solid transparent;border-top-color:var(--brd)
+}
+.prof-tip-label{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;font-family:'Volvo Novum',sans-serif;margin-bottom:4px}
+.prof-tip-desc{font-size:13px;color:var(--txt2);line-height:1.55}
+
+.notes-area{width:100%;min-height:80px;background:var(--bg4);border:1px solid var(--brd2);border-radius:var(--r);color:var(--txt);font-family:'Volvo Novum',sans-serif;font-size:14px;padding:10px 12px;resize:vertical;line-height:1.6}
+.notes-area:focus{outline:none;border-color:var(--acc)}
+.notes-area::placeholder{color:var(--txt3)}
+
+/* Evidence field */
+.evidence-block{background:rgba(90,58,138,.06);border:1px solid rgba(90,58,138,.18);border-radius:var(--r2);padding:14px 16px;margin-bottom:14px;animation:evidenceFadeIn .25s ease}
+@keyframes evidenceFadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.evidence-prompt{font-size:13px;color:var(--p-exp);font-weight:500;margin-bottom:8px;line-height:1.5;font-family:'Volvo Novum',sans-serif}
+.evidence-area{width:100%;min-height:64px;background:var(--bg);border:1px solid rgba(90,58,138,.2);border-radius:var(--r);color:var(--txt);font-family:'Volvo Novum',sans-serif;font-size:14px;padding:10px 12px;resize:vertical;line-height:1.6}
+.evidence-area:focus{outline:none;border-color:var(--p-exp)}
+.evidence-area::placeholder{color:var(--txt3)}
+.evidence-hint{font-size:11.5px;color:var(--txt3);margin-top:6px;font-style:italic}
+.evidence-toggle{display:flex;gap:0;margin-bottom:10px;border-radius:var(--r);overflow:hidden;border:1px solid rgba(90,58,138,.2)}
+.evidence-toggle label{flex:1;padding:8px 12px;font-size:12.5px;font-weight:500;text-align:center;cursor:pointer;transition:all .15s;color:var(--txt3);background:var(--bg);line-height:1.4}
+.evidence-toggle input{display:none}
+.evidence-toggle input:checked+label{background:rgba(90,58,138,.1);color:var(--p-exp);font-weight:600}
+.no-opp-note{background:rgba(138,93,16,.06);border:1px solid rgba(138,93,16,.18);border-radius:var(--r);padding:10px 14px;margin-top:8px;font-size:12.5px;color:#8a5d10;line-height:1.55}
+
+/* Summary button */
+.summary-btn{width:100%;padding:10px;background:var(--acc);color:white;border:none;border-radius:var(--r);font-family:'Volvo Novum',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .15s;margin-top:8px}
+.summary-btn:hover{opacity:.85}
+
+/* ═══ SUMMARY VIEW ═══ */
+.sum-layout{padding:16px 20px;overflow-y:auto;flex:1}
+.sum-layout::-webkit-scrollbar{width:3px}
+.sum-layout::-webkit-scrollbar-thumb{background:var(--bg4)}
+.sum-header{margin-bottom:18px}
+.sum-title{font-size:16px;font-weight:700;color:var(--txt);letter-spacing:-.02em;margin-bottom:3px}
+.sum-sub{font-size:14px;color:var(--txt2)}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:18px}
+.sum-card{background:var(--bg3);border:1px solid var(--brd);border-radius:var(--r);padding:11px 13px}
+.sum-card-n{font-size:22px;font-weight:700;letter-spacing:-.04em}
+.sum-card-l{font-size:11.5px;color:var(--txt3);font-family:'Volvo Novum',sans-serif;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.sum-disc-section{margin-bottom:16px}
+.sum-disc-label{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-family:'Volvo Novum',sans-serif;color:var(--txt3);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--brd)}
+.sum-skill-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--brd)}
+.sum-skill-row:last-child{border-bottom:none}
+.sum-skill-name{font-size:14px;color:var(--txt);flex:1}
+.sum-skill-gap{display:flex;align-items:center;gap:5px}
+.sum-badge{font-size:11.5px;padding:2px 6px;border-radius:2px;font-family:'Volvo Novum',sans-serif;font-weight:500}
+.sum-arrow{font-size:13px;color:var(--txt3)}
+.sum-action-area{background:var(--bg3);border:1px solid var(--brd);border-radius:var(--r2);padding:14px 16px;margin-bottom:16px}
+.sum-action-title{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-family:'Volvo Novum',sans-serif;color:var(--txt3);margin-bottom:10px}
+.sum-priority-card{background:var(--bg4);border:1px solid var(--brd2);border-radius:var(--r);padding:11px 13px;margin-bottom:8px}
+.sum-priority-card:last-child{margin-bottom:0}
+.sum-priority-name{font-size:14px;font-weight:600;color:var(--txt);margin-bottom:3px}
+.sum-priority-why{font-size:13px;color:var(--txt2);line-height:1.5;margin-bottom:5px}
+.sum-priority-note{font-size:13px;color:var(--txt3);font-style:italic;line-height:1.4}
+
+/* ═══ LEGEND ═══ */
+.leg-strip{flex-shrink:0;border-top:1px solid var(--brd);padding:4px 20px;display:flex;align-items:center;justify-content:space-between;background:var(--bg)}
+.leg-right{display:flex;align-items:center;gap:12px}
+.privacy-wrap{position:relative}
+.privacy-link{font-size:11px;color:var(--txt3);cursor:help;border-bottom:1px dotted var(--brd2);font-family:'Volvo Novum',sans-serif}
+.privacy-popup{display:none;position:absolute;bottom:calc(100% + 8px);right:0;width:480px;background:var(--bg);border:1px solid var(--brd);border-radius:8px;padding:14px 16px;box-shadow:0 4px 20px rgba(0,0,0,.12);font-size:10px;line-height:1.6;color:var(--txt3);font-family:'Volvo Novum',sans-serif;z-index:50}
+.privacy-popup::after{content:'';position:absolute;bottom:-5px;right:24px;width:10px;height:10px;background:var(--bg);border-right:1px solid var(--brd);border-bottom:1px solid var(--brd);transform:rotate(45deg)}
+.privacy-wrap:hover .privacy-popup{display:block}
+.foot-ver{font-size:10px;color:var(--txt3);opacity:.5;letter-spacing:.06em;font-family:'Volvo Novum',sans-serif}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js"></script>
+<link rel="stylesheet" href="vgds-assets/typefaces.css">
+<link rel="stylesheet" href="vgds-assets/semantic-light.css">
+<script defer src="vgds-assets/vgds-bundle.js"></script>
+</head>
+<body>
+<vcdk-theme-provider theme-id="volvo-light">
+
+<header>
+  <div class="hd-row">
+    <div class="hd-logo">
+      <vcdk-logotype variant="volvo-spread-word-mark" height="18" style="flex-shrink:0"></vcdk-logotype>
+      <div>
+        <div class="hd-org">DxD Function</div>
+        <div class="hd-title">Self-Assessment</div>
+      </div>
+    </div>
+    <div class="hd-meta">UX Design · UX Research · Service Design<br>Associate → Professional → Senior → Lead/Principal</div>
+  </div>
+  <div class="tab-row" style="display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;gap:0">
+      <button class="tab on" onclick="showView('self',this)">Self-assessment</button>
+      <button class="tab" onclick="showView('summary',this)">Summary & focus areas</button>
+    </div>
+    <div id="disc-selector" style="display:flex;gap:4px;padding-right:4px">
+      <span style="font-size:11.5px;color:var(--txt3);font-family:'Volvo Novum',sans-serif;align-self:center;margin-right:2px">My discipline</span>
+      <button class="pill on" id="ds-uxd" onclick="setDisc('uxd',this)" style="font-size:12.5px">UX Design</button>
+      <button class="pill" id="ds-uxr" onclick="setDisc('uxr',this)" style="font-size:12.5px">UX Research</button>
+      <button class="pill" id="ds-sd" onclick="setDisc('sd',this)" style="font-size:12.5px">Service Design</button>
+    </div>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- ═══ SELF-ASSESSMENT ═══ -->
+  <div class="view vis" id="view-self">
+    <div style="padding:10px 20px 8px;border-bottom:1px solid var(--brd);background:var(--bg2);display:flex;gap:14px;align-items:center;flex-shrink:0;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:7px">
+        <label style="font-size:12.5px;color:var(--txt3);font-family:'Volvo Novum',sans-serif;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap">Your name</label>
+        <input type="text" id="designer-name" placeholder="Full name" style="background:var(--bg4);border:1px solid var(--brd2);border-radius:4px;color:var(--txt);font-family:'Volvo Novum',sans-serif;font-size:14px;padding:4px 9px;width:180px">
+      </div>
+      <div style="display:flex;align-items:center;gap:7px">
+        <label style="font-size:12.5px;color:var(--txt3);font-family:'Volvo Novum',sans-serif;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap">Seniority</label>
+        <select id="seniority-select" onchange="setSeniorityFromDropdown(this.value)" style="background:var(--bg4);border:1px solid var(--brd2);border-radius:4px;color:var(--txt);font-family:'Volvo Novum',sans-serif;font-size:14px;padding:4px 9px;cursor:pointer">
+          <option value="">Select level</option>
+          <option value="1">Associate</option>
+          <option value="2">Professional</option>
+          <option value="3">Senior</option>
+          <option value="4">Lead / Principal</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;gap:7px">
+        <label style="font-size:12.5px;color:var(--txt3);font-family:'Volvo Novum',sans-serif;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap">Date</label>
+        <input type="date" id="conv-date" style="background:var(--bg4);border:1px solid var(--brd2);border-radius:4px;color:var(--txt);font-family:'Volvo Novum',sans-serif;font-size:14px;padding:4px 9px">
+      </div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:7px">
+      </div>
+    </div>
+    <div class="sa-layout">
+      <div class="sa-sidebar" id="sa-sidebar">
+        <div style="padding:12px 14px 10px;border-bottom:1px solid var(--brd);margin-bottom:6px">
+          <div style="font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-family:'Volvo Novum',sans-serif;color:var(--txt3);margin-bottom:4px">Seniority level</div>
+          <div style="font-size:11.5px;color:var(--txt3);margin-bottom:8px;line-height:1.4">Set once — applies to all skills</div>
+          <div id="global-level-picker" style="display:flex;flex-direction:column;gap:4px"></div>
+          <div id="global-level-hint" style="font-size:12.5px;color:var(--txt3);margin-top:7px;line-height:1.5;font-style:italic;display:none">Select a skill from the list below to begin your assessment.</div>
+        </div>
+      </div>
+      <div class="sa-content" id="sa-content">
+        <div class="sa-empty" id="sa-empty"><span style="opacity:.4">←</span>&nbsp; Set your seniority level and select a skill to begin</div>
+        <div id="sa-detail" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SUMMARY ═══ -->
+  <div class="view" id="view-summary">
+    <div class="sum-layout" id="sum-layout">
+      <div class="sum-header" style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
+        <div>
+          <div class="sum-title">Your development summary</div>
+          <div class="sum-sub">Complete the self-assessment to generate your focus areas — then download as a Word document to share with your manager.</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <vcdk-button variant="primary" onclick="generateDoc()" style="flex-shrink:0;margin-top:2px">↓ Download Word doc</vcdk-button>
+          <vcdk-button variant="secondary" onclick="exportJSON()" style="flex-shrink:0;margin-top:2px">↓ Export for manager</vcdk-button>
+        </div>
+      </div>
+      <div id="sum-content">
+        <div style="font-size:14px;color:var(--txt3);padding:20px 0;font-style:italic">Complete the self-assessment first — then return here to see your summary and priority focus areas.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="leg-strip">
+  <div></div>
+  <div class="leg-right">
+    <div class="privacy-wrap">
+      <span class="privacy-link">Data & Privacy</span>
+      <div class="privacy-popup">Your self-assessment data (name, discipline, seniority, proficiency ratings, AI adoption pulse, evidence notes) is processed by Volvo Group for the purpose of supporting your professional development. Data is stored within the Volvo Group M365 tenant and shared only with your function lead when you export it. Aggregated, non-identifiable data may appear in team-level dashboards visible to management. Data is retained for the current cycle plus one year. You may request access to, correction of, or deletion of your data at any time by contacting your function lead or HR. Processing is based on Volvo Group's legitimate interest in employee development under GDPR Art. 6(1)(f).</div>
+    </div>
+    <span class="foot-ver">v.1</span>
+  </div>
+</div>
+
+<script>
+const LEVEL_THEMES=[
+  {name:'Associate',theme:'Develop your craft and become a professional',scope:'Solve function-level problems and support specific product capabilities'},
+  {name:'Professional',theme:'Deepen your craft, talk about your work, realise interdependencies',scope:'Lead specific product capabilities and support the solution design'},
+  {name:'Senior',theme:'Transition from doer to leader, understand business context',scope:'Lead the solution across 2+ products within a larger programme'},
+  {name:'Lead / Principal',theme:'Establish business context, develop strategy',scope:'Lead solutions of undefined problem spaces, support the team'}
+];
+
+// AI signal per skill (from our Skills Landscape analysis)
+const AI_SIGNALS={
+  'Storytelling':'am','User Centricity':'en','Workshop Facilitation':'en',
+  'Collaboration':'en','Adaptability':'am','Organizational Skills':'ev','Critical Thinking':'am',
+  'Interaction Design':'am','Prototyping':'ev','Information Architecture':'en',
+  'Usability Research':'am','User Interface Design':'ev','User Journey':'am',
+  'UX Writing':'ev','Data Visualisation':'ev','Technical Understanding':'am',
+  'Secondary Research':'ev','Generative Research':'en','Evaluative Research':'am',
+  'Summative Research':'ev','Research Design (Scope)':'am','Research Ops':'ev',
+  'Packaging Data':'ev','Defining UX Metrics':'am','Stakeholder Engagement':'en',
+  'Stakeholder Management':'en','Service Blueprinting':'ev','Experience Journey':'am',
+  'Cross-Channel Strategy':'am','Systemic Design':'am','Change Management':'en',
+  'Business Design':'am','Synthesis':'ev','Advanced Facilitation':'en','Impact Mapping':'am'
+};
+
+// AI adoption pulse — one lightweight question per skill
+// Scale: 0 = Not yet, 1 = Exploring, 2 = Becoming part, 3 = Central
+const AI_PULSE_LABELS=['Not yet part of my workflow','Starting to explore','Becoming part of how I work','Central to what I produce'];
+const AI_PULSE_Q='How is AI showing up in how you practice this skill?';
+const AI_PULSE_CONTEXT={
+  ev:'This skill is evolving — AI is changing how the work gets done. There\'s no wrong answer here; we want to understand where you are.',
+  am:'AI can multiply your impact on this skill. This helps us understand what support would be useful.',
+  en:'This skill is fundamentally human. AI may help around the edges, but the core is you.'
+};
+
+const AI_SIGNAL_LABELS={ev:'Evolves with AI',am:'Amplified by AI',en:'Enduring'};
+const AI_SIGNAL_STYLES={
+  ev:{bg:'var(--ai-ev-s)',brd:'rgba(184,112,32,.3)',col:'var(--ai-ev)'},
+  am:{bg:'var(--ai-am-s)',brd:'rgba(59,111,232,.3)',col:'var(--ai-am)'},
+  en:{bg:'var(--ai-en-s)',brd:'rgba(42,171,148,.3)',col:'var(--ai-en)'}
+};
+
+const DISC_LABELS={generalist:'All disciplines',uxd:'UX Design',uxr:'UX Research',sd:'Service Design'};
+const DISC_COLORS={generalist:'var(--ge)',uxd:'var(--uxd)',uxr:'var(--uxr)',sd:'var(--sd)'};
+const PROF_LABELS={0:'—',1:'Beginner',2:'Intermediate',3:'Advanced',4:'Expert'};
+const PROF_DEFS={
+  0:'',
+  1:'Person has a common knowledge or awareness of the subject and concepts. Knows the basic principles but is still building the ability to apply them independently.',
+  2:'Person is able to successfully complete tasks in this competency as requested. Applies the skill on familiar problems with moderate guidance.',
+  3:'Person can perform the actions associated with this skill without assistance. Handles complex or unfamiliar situations and can explain the approach to others.',
+  4:'Person is known as an expert in this field. Recognised authority whose input is sought by others. Shapes how this skill is practised across the DxD Function.'
+};
+const PROF_CLASSES={0:'prof-none',1:'prof-beg',2:'prof-int',3:'prof-adv',4:'prof-exp'};
+const PROF_BTN_CLASSES={1:'sel-beg',2:'sel-int',3:'sel-adv',4:'sel-exp'};
+
+const SKILLS_DATA=[
+  {name:`Storytelling`,discipline:`generalist`,levels:[{level:1,level_name:`Associate`,prof_expected:2,prof_label:`Intermediate`,desc:`Able to understand the basics of UX storytelling. Understands user stories and shares basic UX insights with the team.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Developing skills in creating narratives around UX design work and presenting findings in a coherent and engaging manner.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Skilled in crafting compelling stories about UX design work, effectively communicating insights and design decisions to diverse stakeholders.`},{level:4,level_name:`Lead/Principal`,prof_expected:3,prof_label:`Advanced`,desc:`Expert storyteller, using narrative to influence product strategy and advocate for user-centred design at the highest organizational levels.`}]},
+  {name:`User Centricity`,discipline:`generalist`,levels:[{level:1,level_name:`Associate`,prof_expected:2,prof_label:`Intermediate`,desc:`Understands the basic principles of user-centred design. Applies user feedback and data in simple design decisions.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Consistently applies user-centred design principles. Advocates for user needs in team discussions.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Champions user-centred design, aligning UX strategy with user needs and business goals. Influences product decisions through user insights.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Leads the DxD Function in embedding user centricity into every process and governance touchpoint. Ensures the user voice is present in strategy decisions.`}]},
+  {name:`Workshop Facilitation`,discipline:`generalist`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Has a basic understanding of facilitation and can assist in organising simple workshops with direction.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Can facilitate structured workshops independently. Manages time and energy. Captures and synthesises outputs.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Designs and facilitates complex, multi-stakeholder workshops. Navigates disagreement and draws out diverse perspectives productively.`},{level:4,level_name:`Lead/Principal`,prof_expected:3,prof_label:`Advanced`,desc:`Facilitates high-stakes strategic sessions with VP-level stakeholders. Coaches others on facilitation technique.`}]},
+  {name:`Collaboration`,discipline:`generalist`,levels:[{level:1,level_name:`Associate`,prof_expected:2,prof_label:`Intermediate`,desc:`Understands the importance of collaboration and works effectively within immediate team.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Collaborates proactively with adjacent roles. Communicates decisions and rationale. Escalates dependencies early.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Can name three people outside their immediate team they\'ve actively worked with in the last month. Has resolved a cross-team disagreement without escalating to management — can describe the situation and how they navigated it. Product managers and developers seek them out, not just respond when asked.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Has initiated a cross-functional working agreement, shared practice, or knowledge-sharing forum that others now use. Can point to a relationship they built that unlocked something the organisation couldn\'t do before. Stakeholders outside DxD describe them as a connector, not just a contributor.`}]},
+  {name:`Adaptability`,discipline:`generalist`,levels:[{level:1,level_name:`Associate`,prof_expected:2,prof_label:`Intermediate`,desc:`Demonstrates a basic understanding of the need to adapt to change. Accepts new tools and processes with direction.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Adjusts approach when feedback or context changes. Adopts new tools critically. Maintains effectiveness through ambiguity.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Proactively identifies where workflows need to change. Adopts AI tools critically. Helps teammates adapt without anxiety.`},{level:4,level_name:`Lead/Principal`,prof_expected:3,prof_label:`Advanced`,desc:`Shapes the team\'s adaptation strategy. Models adaptive behaviour publicly — visibly willing to change their own practice first.`}]},
+  {name:`Organizational Skills`,discipline:`generalist`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Understands the basics of organising their own work. Uses shared tools and follows established conventions.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Manages their own workload effectively. Maintains clear documentation. Communicates project status proactively.`},{level:3,level_name:`Senior`,prof_expected:2,prof_label:`Intermediate`,desc:`Designs the organisational system for a project. Sets up the rhythm, templates, and decision logs that a team needs to work well together.`},{level:4,level_name:`Lead/Principal`,prof_expected:3,prof_label:`Advanced`,desc:`Designs the operating model for the UX function. Defines the cadences, forums, and artefacts that allow a distributed team to operate at scale.`}]},
+  {name:`Critical Thinking`,discipline:`generalist`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Demonstrates a basic understanding of questioning assumptions. Asks clarifying questions in team settings.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Questions assumptions in briefs and research findings. Challenges solutions that don\'t match the defined problem.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Has sent back a brief or challenge in the last quarter because the problem was wrong, not just the solution. Can point to a specific decision where they changed the team\'s direction by presenting evidence that contradicted the initial assumption. Reviews AI output by checking sources, not just reading for plausibility.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Other designers come to them to pressure-test thinking before presenting to stakeholders. Has defined or documented a quality bar for AI-assisted deliverables that the team uses. Has challenged a leadership-level decision in the last 6 months with structured reasoning — and can describe what happened next.`}]},
+  {name:`Interaction Design`,discipline:`uxd`,desc:`The practice of designing interactive digital products, environments, systems, and services.`,levels:[{level:1,level_name:`Associate`,prof_expected:2,prof_label:`Intermediate`,desc:`Applies established design patterns to create simple, usable interfaces. Focuses on clarity and usability of basic interactions.`},{level:2,level_name:`Professional`,prof_expected:3,prof_label:`Advanced`,desc:`Designs end-to-end user flows with increasing independence and attention to detail, edge cases, and interaction states.`},{level:3,level_name:`Senior`,prof_expected:4,prof_label:`Expert`,desc:`Leads the design of complex workflows and systems with a strong rationale. Applies systems thinking to interaction challenges.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Defines interaction paradigms across products or journeys to ensure consistency and quality. Sets interaction standards for the design system.`}]},
+  {name:`Prototyping`,discipline:`uxd`,desc:`Creating representations of design solutions to test and validate concepts with users and stakeholders.`,levels:[{level:1,level_name:`Associate`,prof_expected:2,prof_label:`Intermediate`,desc:`Creates low- to mid-fidelity prototypes to communicate basic ideas, concepts and interactions.`},{level:2,level_name:`Professional`,prof_expected:3,prof_label:`Advanced`,desc:`Produces interactive prototypes to explore and validate concepts, user flows and interaction states.`},{level:3,level_name:`Senior`,prof_expected:4,prof_label:`Expert`,desc:`Uses prototyping to explore complex interactions and edge-case scenarios in high fidelity.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Drives prototyping as a strategic tool for cross-functional collaboration, concept validation, and stakeholder alignment.`}]},
+  {name:`Information Architecture`,discipline:`uxd`,desc:`Structuring and organising information in a way that supports usability and findability.`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Applies basic IA principles to support simple navigation and content hierarchy with guidance.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Designs and refines navigation, labeling, and content structures to support intuitive user journeys.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Leads IA design for complex products or features, accounting for scalability, user mental models, and business logic.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Defines IA patterns and frameworks across multiple products, journeys, or platforms.`}]},
+  {name:`Usability Research`,discipline:`uxd`,desc:`Planning and conducting research to evaluate how well a design works for users.`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Participates in usability research activities and learns how to observe and interpret user behaviour.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Plans and conducts usability tests with guidance, selecting appropriate methods for the research question.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Can describe their last three usability studies: what method they chose and why, how many participants, what the top findings were, and what design changes resulted. Writes discussion guides independently and adapts mid-session when unexpected patterns emerge.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Has established a usability research cadence across a product area — not one-off studies but a rhythm. Can show how research findings from one study informed the next. Other teams consult them on method selection, sample sizing, or synthesis approach.`}]},
+  {name:`User Interface Design`,discipline:`uxd`,desc:`Designing the visual and interactive elements of digital products.`,levels:[{level:1,level_name:`Associate`,prof_expected:3,prof_label:`Advanced`,desc:`Applies established UI patterns and design systems to create visually consistent, accessible interfaces.`},{level:2,level_name:`Professional`,prof_expected:4,prof_label:`Expert`,desc:`Creates visually engaging, user-friendly interfaces that align with design system and brand guidelines.`},{level:3,level_name:`Senior`,prof_expected:4,prof_label:`Expert`,desc:`Leads the creation of complex user interfaces, crafting detailed and intuitive visual experiences.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Defines and evolves UI design patterns across platforms or products, ensuring coherence and brand alignment.`}]},
+  {name:`User Journey`,discipline:`uxd`,desc:`Mapping and designing the sequence of interactions a user has with a product or service.`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Contributes to journey mapping by supporting the creation of basic user flows and touchpoint maps.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Designs cohesive experiences across multiple steps of the user journey, considering transitions and states.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Leads the design and refinement of complex, multi-touchpoint user journeys that span teams and channels.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Collaborates with UX Strategists and connects to other journey strategies. Defines journey governance standards.`}]},
+  {name:`UX Writing`,discipline:`uxd`,desc:`Crafting the text that appears in user interfaces to guide, inform, and support users.`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Writes clear, concise copy for basic user interfaces — buttons, labels, and simple instructional text.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Develops microcopy for diverse interface elements and user flows, ensuring clarity and brand alignment.`},{level:3,level_name:`Senior`,prof_expected:2,prof_label:`Intermediate`,desc:`Leads UX writing for complex user flows and multi-screen experiences, ensuring messaging supports user goals.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Defines and evolves the voice and tone guidelines for the entire product or platform.`}]},
+  {name:`Data Visualisation`,discipline:`uxd`,desc:`Designing clear, meaningful visual representations of data for decision-making.`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Creates basic charts, graphs, and tables to represent data using established templates.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Designs more complex data visualizations, such as interactive dashboards and visual analytics.`},{level:3,level_name:`Senior`,prof_expected:2,prof_label:`Intermediate`,desc:`Leads the design of advanced data visualizations, ensuring complex datasets are communicated clearly.`},{level:4,level_name:`Lead/Principal`,prof_expected:3,prof_label:`Advanced`,desc:`Defines the strategy for data visualization across products, ensuring consistency and actionable insight.`}]},
+  {name:`Technical Understanding`,discipline:`uxd`,desc:`Understanding technical constraints and possibilities to make informed design decisions and actively participate in the design-to-code pipeline.`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Understands basic technical concepts and constraints such as HTML, CSS, and basic front-end principles.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Understands front-end architecture and how design decisions affect implementation. Can use AI code generation tools to prototype simple components and evaluate their output.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Independently prototypes functional components using AI assistance. Owns the design-to-code pipeline. Evaluates AI-generated code for accessibility, performance, and maintainability.`},{level:4,level_name:`Lead/Principal`,prof_expected:3,prof_label:`Advanced`,desc:`Defines the design-to-engineering workflow including where AI fits. Understands AI model capabilities well enough to advise on AI-powered product features.`}]},
+  {name:`Secondary Research`,discipline:`uxr`,desc:`Gathering and synthesising existing data, studies, and insights from external sources.`,levels:[{level:1,level_name:`Associate`,prof_expected:2,prof_label:`Intermediate`,desc:`Gathering existing data and insights from various sources, ability to synthesize into clear summaries.`},{level:2,level_name:`Professional`,prof_expected:3,prof_label:`Advanced`,desc:`Conducting thorough secondary research to inform design decisions and identify gaps in primary research.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Leading secondary research efforts to inform strategic design decisions and identify market opportunities.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Setting the strategic direction for secondary research initiatives that inform organisational decisions.`}]},
+  {name:`Generative Research`,discipline:`uxr`,desc:`Conducting qualitative and mixed-methods research that explores and frames problem spaces.`,levels:[{level:1,level_name:`Associate`,prof_expected:2,prof_label:`Intermediate`,desc:`Assisting in conducting qualitative or mixed research that explores user needs and behaviours with guidance.`},{level:2,level_name:`Professional`,prof_expected:3,prof_label:`Advanced`,desc:`Leading qualitative or quantitative research efforts that stimulate thinking and identify opportunities.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Designing and executing mixed research studies that frame problems innovatively and challenge assumptions.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Overseeing comprehensive mixed research programmes and mentoring researchers in study design.`}]},
+  {name:`Evaluative Research`,discipline:`uxr`,desc:`Testing and assessing design solutions against user needs and behaviour.`,levels:[{level:1,level_name:`Associate`,prof_expected:2,prof_label:`Intermediate`,desc:`Familiarity with basic usability testing and observing user interactions to identify issues.`},{level:2,level_name:`Professional`,prof_expected:3,prof_label:`Advanced`,desc:`Conducting comprehensive usability tests, selecting appropriate methods and synthesising findings.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Designing comprehensive evaluation programmes across a product lifecycle, connecting findings to design decisions.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Leading evaluation strategy across teams, defining what validated means as a quality gate.`}]},
+  {name:`Summative Research`,discipline:`uxr`,desc:`Measuring overall performance and outcomes of products or services against defined goals.`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Understanding the basics of measuring overall performance and outcomes of products or services.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Measuring overall performance and outcomes, drawing insights from data to inform design improvements.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Overseeing measurement of overall performance, guiding evaluation processes and communicating findings to stakeholders.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Defining and implementing summative research strategies that connect user outcomes to business metrics.`}]},
+  {name:`Research Design (Scope)`,discipline:`uxr`,desc:`Defining the right research questions, methods, and scope to generate actionable insight.`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Understanding the basic objectives of different methods and ability to assist in scoping a research study.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Scoping research studies clearly, choosing methods that match the research question, flagging out-of-scope items.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Designing research that answers multiple questions efficiently. Building the research roadmap for a product or journey area.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Defining the research strategy — what questions to investigate, in what order, using which methods.`}]},
+  {name:`Research Ops`,discipline:`uxr`,desc:`Managing the processes, tools, and infrastructure that support effective research practice.`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Learning to manage organisational processes that support research — recruitment, scheduling, consent, repositories.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Managing the operational aspects of research studies. Maintaining participant panels and research repositories.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Leading research operations infrastructure for the team. Defining taxonomy, naming conventions, and participant pipelines.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Designing the Research Ops strategy across the DxD Function — how research flows across disciplines and brands.`}]},
+  {name:`Packaging Data`,discipline:`uxr`,desc:`Analysing, structuring, and presenting research findings in formats that drive decisions.`,levels:[{level:1,level_name:`Associate`,prof_expected:2,prof_label:`Intermediate`,desc:`Contributing to the analysis and organisation of research findings into clear formats for team review.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Analysing, synthesising, and organising research findings into clear, accessible reports and presentations.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Expertly synthesising research findings into compelling presentations that influence design and product decisions.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Championing the presentation of research findings to influence strategic decisions at leadership level.`}]},
+  {name:`Defining UX Metrics`,discipline:`uxr`,desc:`Establishing relevant metrics to evaluate user experience and product performance.`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Gaining knowledge in establishing relevant metrics to evaluate user experience quality.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Establishing relevant metrics to evaluate user experience and product performance with guidance.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Developing and refining metrics frameworks that connect user outcomes to business goals.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Leading the development of comprehensive UX metrics frameworks reported at One Rhythm and to leadership.`}]},
+  {name:`Stakeholder Engagement`,discipline:`uxr`,desc:`Collaborating with and influencing stakeholders throughout the research process.`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Collaborating with team members and stakeholders to gather insights and support research activities.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Collaborating with various stakeholders throughout the research process to ensure findings reach the right people.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Effectively communicating research findings and engaging stakeholders to drive design and product decisions.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Building strong relationships with stakeholders and advocating for user-centred design at organisational level.`}]},
+  {name:`Stakeholder Management`,discipline:`sd`,desc:`Identifying, analysing, and engaging individuals or groups affected by or influencing service design work.`,levels:[{level:1,level_name:`Associate`,prof_expected:2,prof_label:`Intermediate`,desc:`Understanding methods and approaches for engaging individuals or groups affected by design decisions.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Proficiency in identifying, analysing, and engaging stakeholders to ensure their needs are considered.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Mastery in engaging stakeholders and ensuring their needs and expectations are met across complex initiatives.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Setting the strategic direction for stakeholder engagement across the DxD Function and organisation.`}]},
+  {name:`Service Blueprinting`,discipline:`sd`,desc:`Creating detailed visual representations of services that map customer and backstage interactions.`,levels:[{level:1,level_name:`Associate`,prof_expected:2,prof_label:`Intermediate`,desc:`Contributing to the creation of visual service blueprints under guidance.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Creating detailed service blueprints that outline customer interactions and backstage processes.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Leading the development of complex service blueprints that integrate customer insights and operational context.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Overseeing the development of comprehensive service blueprints and establishing blueprinting standards.`}]},
+  {name:`Experience Journey`,discipline:`sd`,desc:`Mapping and designing end-to-end user experiences across all touchpoints and channels.`,levels:[{level:1,level_name:`Associate`,prof_expected:2,prof_label:`Intermediate`,desc:`Applying visual or narrative representations of user journeys to identify experience opportunities.`},{level:2,level_name:`Professional`,prof_expected:3,prof_label:`Advanced`,desc:`Leading the creation of comprehensive journey maps that highlight user experience gaps and opportunities.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Creating strategic experience journeys that inform improvements and innovations across touchpoints.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Leading the creation of strategic experience journeys that drive innovation and inform organisational decisions.`}]},
+  {name:`Cross-Channel Strategy`,discipline:`sd`,desc:`Designing coherent user experiences across multiple channels and touchpoints.`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Gaining knowledge of designing seamless user experiences across multiple channels with guidance.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Designing and implementing seamless user experiences across multiple channels to reduce friction.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Overseeing the design of seamless experiences across all channels ensuring consistency and coherence.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Establishing best practices for cross-channel design across the organisation.`}]},
+  {name:`Systemic Design`,discipline:`sd`,desc:`Applying a holistic approach to understand and design for complex interconnected systems.`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Understanding the interconnections between various components of a system with guidance.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Applying a holistic design approach to understand the interconnections between various system components.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Applying systemic design to create effective solutions that improve outcomes across complex organisations.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Championing a holistic systems approach across the DxD Function and organisation.`}]},
+  {name:`Change Management`,discipline:`sd`,desc:`Managing the transition of individuals and teams during design-led organisational change.`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Familiarity with the structured approach to transitioning individuals during design initiatives.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Managing the transition of individuals and teams during design initiatives with increasing independence.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Leading complex change management processes, managing resistance, and driving adoption across teams.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Leading change management for large-scale design-led organisational transformations.`}]},
+  {name:`Business Design`,discipline:`sd`,desc:`Aligning business strategy with user experience design to create viable service models.`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Learning the basics of aligning business strategy with user experience design.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Aligning business strategy with user experience design to create value propositions.`},{level:3,level_name:`Senior`,prof_expected:2,prof_label:`Intermediate`,desc:`Guiding the alignment of business strategy with user experience design to support commercial goals.`},{level:4,level_name:`Lead/Principal`,prof_expected:3,prof_label:`Advanced`,desc:`Defining and implementing business strategies that align with user experience design at organisational level.`}]},
+  {name:`Synthesis`,discipline:`sd`,desc:`Integrating diverse information and insights to create unified, actionable design frameworks.`,levels:[{level:1,level_name:`Associate`,prof_expected:2,prof_label:`Intermediate`,desc:`Contributing to the integration of diverse information into unified frameworks under guidance.`},{level:2,level_name:`Professional`,prof_expected:3,prof_label:`Advanced`,desc:`Integrating diverse information and insights to inform design strategies and enhance user experiences.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Expertly integrating diverse information to inform design strategies at team and organisational level.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Championing synthesis practices that drive strategic design decisions across the DxD Function.`}]},
+  {name:`Advanced Facilitation`,discipline:`sd`,desc:`Leading complex workshops and discussions to drive alignment and creative problem-solving.`,levels:[{level:1,level_name:`Associate`,prof_expected:2,prof_label:`Intermediate`,desc:`Understands facilitation and its importance in team settings. Can assist in organising workshops.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Facilitates discussions and workshops, encouraging participation and managing group dynamics.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Skilled in leading complex workshops and discussions, adept at managing group dynamics and conflict.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Recognised as a leader in facilitation. Uses advanced facilitation to drive strategic alignment.`}]},
+  {name:`Impact Mapping`,discipline:`sd`,desc:`Connecting design decisions to measurable business and user outcomes through structured mapping.`,levels:[{level:1,level_name:`Associate`,prof_expected:1,prof_label:`Beginner`,desc:`Understands the basic concept of impact mapping and its purpose in aligning design with goals.`},{level:2,level_name:`Professional`,prof_expected:2,prof_label:`Intermediate`,desc:`Creating impact maps that connect user needs with business objectives.`},{level:3,level_name:`Senior`,prof_expected:3,prof_label:`Advanced`,desc:`Leading impact mapping sessions to define clear objectives, outcomes, and design priorities.`},{level:4,level_name:`Lead/Principal`,prof_expected:4,prof_label:`Expert`,desc:`Recognised as a thought leader in impact mapping. Strategically uses it to align design investment with business value.`}]}
+];
+
+// State
+const assessments={};
+let selectedSkill=null;
+let globalLevel=null; // set once, applies to all skills
+
+function showView(id,btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('vis'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('view-'+id).classList.add('vis');
+  if(btn)btn.classList.add('on');
+  if(id==='summary')renderSummary();
+}
+
+let activeDisc='uxd';
+
+function buildGlobalLevelPicker(){
+  const container=document.getElementById('global-level-picker');
+  container.innerHTML='';
+  LEVEL_THEMES.forEach((lv,i)=>{
+    const btn=document.createElement('button');
+    const isSelected=globalLevel===i+1;
+    btn.style.cssText=`width:100%;text-align:left;padding:6px 10px;border-radius:5px;border:1px solid ${isSelected?'var(--acc)':'var(--brd2)'};background:${isSelected?'var(--acc-s)':'transparent'};color:${isSelected?'var(--txt)':'var(--txt2)'};cursor:pointer;font-family:'Volvo Novum',sans-serif;font-size:14px;transition:all .12s;display:flex;align-items:center;justify-content:space-between;gap:6px`;
+    btn.innerHTML=`<span style="font-weight:${isSelected?'600':'400'}">${lv.name}</span><span style="font-size:11.5px;color:${isSelected?'var(--acc)':'var(--txt3)'};font-family:'Volvo Novum',sans-serif">${['L1','L2','L3','L4'][i]}</span>`;
+    btn.onclick=()=>setGlobalLevel(i+1);
+    container.appendChild(btn);
+  });
+  const hint=document.getElementById('global-level-hint');
+  if(hint) hint.style.display=globalLevel?'block':'none';
+}
+
+function setSeniorityFromDropdown(val){
+  if(!val) return;
+  setGlobalLevel(parseInt(val));
+}
+
+function setGlobalLevel(lvl){
+  globalLevel=lvl;
+  // Update all existing assessments to this level
+  Object.keys(assessments).forEach(k=>{assessments[k].level=lvl;});
+  // Sync the dropdown in the top bar
+  const sel=document.getElementById('seniority-select');
+  if(sel) sel.value=String(lvl);
+  buildGlobalLevelPicker();
+  buildSidebar();
+  // If a skill is already open, re-render it
+  if(selectedSkill) openSkill(selectedSkill);
+}
+
+function setDisc(disc,btn){
+  activeDisc=disc;
+  document.querySelectorAll('#disc-selector .pill').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  buildSidebar();
+}
+
+function buildSidebar(){
+  const sb=document.getElementById('sa-sidebar');
+  sb.innerHTML='';
+
+  // Foundation skills — always shown for all disciplines
+  const foundSection=document.createElement('div');
+  foundSection.className='sa-section';
+  const foundLabel=document.createElement('div');
+  foundLabel.className='sa-disc-label';
+  foundLabel.innerHTML='Foundation skills <span style="font-size:11px;opacity:.6;font-weight:400">— applies to every designer</span>';
+  foundLabel.style.color=DISC_COLORS['generalist'];
+  foundSection.appendChild(foundLabel);
+  SKILLS_DATA.filter(s=>s.discipline==='generalist').forEach(skill=>{
+    foundSection.appendChild(makeSkillBtn(skill));
+  });
+  sb.appendChild(foundSection);
+
+  // Specialist skills for selected discipline
+  const specSection=document.createElement('div');
+  specSection.className='sa-section';
+  const specLabel=document.createElement('div');
+  specLabel.className='sa-disc-label';
+  specLabel.innerHTML=DISC_LABELS[activeDisc]+' <span style="font-size:11px;opacity:.6;font-weight:400">— specialist</span>';
+  specLabel.style.color=DISC_COLORS[activeDisc];
+  specSection.appendChild(specLabel);
+  SKILLS_DATA.filter(s=>s.discipline===activeDisc).forEach(skill=>{
+    specSection.appendChild(makeSkillBtn(skill));
+  });
+  sb.appendChild(specSection);
+  buildGlobalLevelPicker();
+}
+
+function makeSkillBtn(skill){
+  const btn=document.createElement('button');
+  btn.className='sa-skill-btn';
+  btn.id='sb-'+skill.name.replace(/\s+/g,'-');
+  btn.onclick=()=>openSkill(skill);
+  const nameSpan=document.createElement('span');
+  nameSpan.textContent=skill.name;
+  btn.appendChild(nameSpan);
+  if(assessments[skill.name]){
+    const pill=document.createElement('span');
+    pill.className='sa-pill';
+    const p=assessments[skill.name].currentProf;
+    pill.textContent=p?PROF_LABELS[p].substring(0,3).toLowerCase():'?';
+    pill.style.background=p?`var(--p-${['','beg','int','adv','exp'][p]}-s)`:'transparent';
+    pill.style.color=p?`var(--p-${['','beg','int','adv','exp'][p]})`:'var(--txt3)';
+    btn.appendChild(pill);
+    btn.classList.add('assessed');
+  }
+  return btn;
+}
+
+function openSkill(skill){
+  selectedSkill=skill;
+  document.querySelectorAll('.sa-skill-btn').forEach(b=>b.classList.remove('sel'));
+  const btn=document.getElementById('sb-'+skill.name.replace(/\s+/g,'-'));
+  if(btn)btn.classList.add('sel');
+
+  if(!globalLevel){
+    document.getElementById('sa-empty').style.display='flex';
+    document.getElementById('sa-empty').innerHTML='<span>Please set your seniority level in the sidebar first</span>';
+    return;
+  }
+
+  document.getElementById('sa-empty').style.display='none';
+  const detail=document.getElementById('sa-detail');
+  detail.style.display='block';
+
+  // Always use global level
+  if(!assessments[skill.name]) assessments[skill.name]={};
+  assessments[skill.name].level=globalLevel;
+
+  const ai=AI_SIGNALS[skill.name]||'am';
+  const ais=AI_SIGNAL_STYLES[ai];
+  const lv=skill.levels[globalLevel-1];
+  const floor=lv?.prof_expected||0;
+
+  let html=`
+    <div class="sk-detail-head">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+        <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-family:'Volvo Novum',sans-serif;color:var(--txt3);padding:2px 7px;border-radius:3px;background:var(--bg5)">Seniority</div>
+        <div style="font-size:11.5px;padding:2px 7px;border-radius:3px;background:var(--bg5);color:var(--txt);font-family:'Volvo Novum',sans-serif;font-weight:600">${LEVEL_THEMES[globalLevel-1]?.name}</div>
+      </div>
+      <div class="sk-detail-name">${skill.name}</div>
+      ${floor>0?`<div class="lv-prof-expected ${PROF_CLASSES[floor]}" style="font-size:11.5px;padding:2px 7px;margin-top:5px;display:inline-block">Expected: ${PROF_LABELS[floor]}</div>`:'<div style="font-size:11.5px;padding:2px 7px;border-radius:3px;background:var(--bg4);color:var(--txt3);font-family:DM Mono,monospace;margin-top:5px;display:inline-block">No floor set at this level</div>'}
+      ${skill.desc?`<div class="sk-detail-desc">${skill.desc}</div>`:''}
+      <div class="sk-detail-ai" style="background:${ais.bg};border:1px solid ${ais.brd};color:${ais.col}">${AI_SIGNAL_LABELS[ai]}</div>
+    </div>
+    <div id="level-detail"></div>`;
+
+  detail.innerHTML=html;
+  renderLevelDetail(globalLevel);
+}
+
+// selectLevel removed — level set globally
+
+function renderLevelDetail(lvl){
+  if(!selectedSkill)return;
+  lvl=lvl||globalLevel;
+  const skill=selectedSkill;
+  const lv=skill.levels[lvl-1];
+  if(!lv)return;
+  const ai=AI_SIGNALS[skill.name]||'am';
+  const floor=lv.prof_expected;
+  const current=assessments[skill.name]?.currentProf||0;
+
+  const gapHtml='';
+
+  const html=`
+    <div class="sa-block">
+      <div class="sa-block-label">2 — What the framework says for ${LEVEL_THEMES[lvl-1].name}</div>
+      <div class="sa-desc-box">${lv.desc||'No descriptor available for this level.'}</div>
+      ${gapHtml}
+      <div class="sa-block-label" style="margin-top:12px">3 — Your proficiency level for this skill</div>
+      <div class="prof-selector" id="prof-selector">
+        ${[1,2,3,4].map(p=>`
+          <div class="prof-btn-wrap" onmouseenter="positionTip(this)" onmouseleave="hideTip(this)">
+            <button class="prof-btn${current===p?' '+PROF_BTN_CLASSES[p]:''}" onclick="selectProf(${p})">${PROF_LABELS[p]}</button>
+            <div class="prof-tip">
+              <div class="prof-tip-label" style="color:${['','var(--p-beg)','var(--p-int)','var(--p-adv)','var(--p-exp)'][p]}">${PROF_LABELS[p]}</div>
+              <div class="prof-tip-desc">${PROF_DEFS[p]}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    ${current>=3?(()=>{
+      const evMode=assessments[skill.name]?.evidenceMode||'evidence';
+      return `<div class="evidence-block">
+      <div class="evidence-prompt">You rated yourself ${PROF_LABELS[current]} — how would you support this rating?</div>
+      <div class="evidence-toggle">
+        <input type="radio" name="ev-mode" id="ev-mode-evidence" value="evidence" ${evMode==='evidence'?'checked':''} onchange="setEvidenceMode('evidence')">
+        <label for="ev-mode-evidence">I have a recent example</label>
+        <input type="radio" name="ev-mode" id="ev-mode-noopp" value="no-opportunity" ${evMode==='no-opportunity'?'checked':''} onchange="setEvidenceMode('no-opportunity')">
+        <label for="ev-mode-noopp">I haven't had the opportunity</label>
+      </div>
+      ${evMode==='evidence'?`<textarea class="evidence-area" id="skill-evidence" placeholder="e.g. 'In the Q1 dealer portal project, I independently planned and ran 8 usability sessions, synthesised findings into a prioritised action list, and presented to the product team.'" oninput="saveEvidence()">${assessments[skill.name]?.evidence||''}</textarea>
+      <div class="evidence-hint">Describe a specific recent example that demonstrates this level.</div>`
+      :`<div class="no-opp-note">This is a valid answer. It means you believe you have this capability, but your current role or assignments haven't given you the chance to demonstrate it recently. This will be discussed in your development conversation — it may point to an assignment or resourcing opportunity.</div>`}
+    </div>`})():''}
+
+    <div class="ai-block sig-${ai}">
+      <div class="ai-block-label">AI adoption pulse — ${AI_SIGNAL_LABELS[ai]}</div>
+      <div class="ai-pulse-q">${AI_PULSE_Q}</div>
+      <div class="ai-pulse-row">
+        ${AI_PULSE_LABELS.map((l,v)=>`<button class="ai-pulse-btn${(assessments[skill.name]?.aiPulse===v)?' sel-'+v:''}" onclick="rateAI('${skill.name.replace(/'/g,"\\'")}',${v})">${l}</button>`).join('')}
+      </div>
+      <div class="ai-pulse-context">${AI_PULSE_CONTEXT[ai]||''}</div>
+    </div>
+
+    <div class="sa-block">
+      <div class="sa-block-label">4 — Notes for your development conversation</div>
+      <textarea class="notes-area" id="skill-notes" placeholder="What evidence supports your self-assessment? What specific example would you use? What do you want to focus on?" oninput="saveNotes()">${assessments[skill.name]?.notes||''}</textarea>
+    </div>
+    <button class="summary-btn" onclick="showView('summary',null)">View your summary →</button>`;
+
+  document.getElementById('level-detail').innerHTML=html;
+}
+
+function positionTip(wrap){
+  const tip=wrap.querySelector('.prof-tip');
+  const r=wrap.getBoundingClientRect();
+  tip.style.left=Math.max(8,r.left+r.width/2-115)+'px';
+  tip.style.top=(r.top-tip.offsetHeight-8)+'px';
+  tip.style.visibility='visible';tip.style.opacity='1';
+}
+function hideTip(wrap){
+  const tip=wrap.querySelector('.prof-tip');
+  tip.style.visibility='hidden';tip.style.opacity='0';
+}
+
+function selectProf(p){
+  if(!selectedSkill||!globalLevel)return;
+  if(!assessments[selectedSkill.name])assessments[selectedSkill.name]={level:globalLevel};
+  // Save any in-progress evidence/notes before re-render
+  const evTA=document.getElementById('skill-evidence');
+  if(evTA)assessments[selectedSkill.name].evidence=evTA.value;
+  const ntTA=document.getElementById('skill-notes');
+  if(ntTA)assessments[selectedSkill.name].notes=ntTA.value;
+  assessments[selectedSkill.name].currentProf=p;
+  document.querySelectorAll('.prof-btn').forEach((b,i)=>{
+    b.className='prof-btn'+(p===i+1?' '+PROF_BTN_CLASSES[i+1]:'');
+  });
+  renderLevelDetail(assessments[selectedSkill.name].level||globalLevel);
+  buildSidebar();
+  const btn=document.getElementById('sb-'+selectedSkill.name.replace(/\s+/g,'-'));
+  if(btn)btn.classList.add('sel');
+}
+
+function saveNotes(){
+  if(!selectedSkill)return;
+  if(!assessments[selectedSkill.name])return;
+  const ta=document.getElementById('skill-notes');
+  if(ta)assessments[selectedSkill.name].notes=ta.value;
+}
+
+function saveEvidence(){
+  if(!selectedSkill||!assessments[selectedSkill.name])return;
+  const ta=document.getElementById('skill-evidence');
+  if(ta)assessments[selectedSkill.name].evidence=ta.value;
+}
+
+function setEvidenceMode(mode){
+  if(!selectedSkill||!assessments[selectedSkill.name])return;
+  // Save any in-progress evidence before switching
+  const ta=document.getElementById('skill-evidence');
+  if(ta)assessments[selectedSkill.name].evidence=ta.value;
+  assessments[selectedSkill.name].evidenceMode=mode;
+  renderLevelDetail(assessments[selectedSkill.name].level||globalLevel);
+  buildSidebar();
+  const btn=document.getElementById('sb-'+selectedSkill.name.replace(/\s+/g,'-'));
+  if(btn)btn.classList.add('sel');
+}
+
+function rateAI(skillName,value){
+  if(!assessments[skillName])assessments[skillName]={};
+  assessments[skillName].aiPulse=value;
+  // Re-render to update button states
+  if(selectedSkill&&selectedSkill.name===skillName){
+    renderLevelDetail(assessments[skillName].level||globalLevel);
+  }
+  buildSidebar();
+  const btn=document.getElementById('sb-'+skillName.replace(/\s+/g,'-'));
+  if(btn)btn.classList.add('sel');
+}
+
+function getAIPulse(skillName){
+  const p=assessments[skillName]?.aiPulse;
+  if(p===undefined||p===null)return null;
+  return {value:p,label:AI_PULSE_LABELS[p],pct:Math.round(p/3*100)};
+}
+
+function renderSummary(){
+  const container=document.getElementById('sum-content');
+  const assessed=Object.entries(assessments).filter(([k,v])=>v.currentProf);
+  if(assessed.length===0){
+    container.innerHTML=`<div style="font-size:14px;color:var(--txt3);padding:20px 0;font-style:italic">Complete the self-assessment first — then return here to see your summary and priority focus areas.</div>`;
+    return;
+  }
+
+  const total=assessed.length;
+  const gaps=assessed.filter(([k,v])=>{
+    const skill=SKILLS_DATA.find(s=>s.name===k);
+    if(!skill)return false;
+    const lv=skill.levels[v.level-1];
+    return lv&&lv.prof_expected>0&&v.currentProf<lv.prof_expected;
+  });
+  const onTrack=assessed.filter(([k,v])=>{
+    const skill=SKILLS_DATA.find(s=>s.name===k);
+    if(!skill)return false;
+    const lv=skill.levels[v.level-1];
+    return lv&&lv.prof_expected>0&&v.currentProf===lv.prof_expected;
+  });
+  const strengths=assessed.filter(([k,v])=>{
+    const skill=SKILLS_DATA.find(s=>s.name===k);
+    if(!skill)return false;
+    const lv=skill.levels[v.level-1];
+    return lv&&lv.prof_expected>0&&v.currentProf>lv.prof_expected;
+  });
+
+  let html=`
+    <div class="sum-header"><div class="sum-title">Your development summary</div><div class="sum-sub">${total} skills assessed · Use this as your starting point for a development conversation</div></div>
+    <div class="sum-grid">
+      <div class="sum-card"><div class="sum-card-n" style="color:var(--acc)">${total}</div><div class="sum-card-l">Skills assessed</div></div>
+      <div class="sum-card"><div class="sum-card-n" style="color:var(--p-int)">${onTrack.length+strengths.length}</div><div class="sum-card-l">Meeting or exceeding expectations</div></div>
+      <div class="sum-card"><div class="sum-card-n" style="color:var(--lvl3)">${gaps.length}</div><div class="sum-card-l">Developing areas</div></div>
+    </div>`;
+
+  // AI adoption pulse snapshot
+  const aiScored=assessed.map(([k,v])=>({name:k,pulse:getAIPulse(k),signal:AI_SIGNALS[k]||'am'})).filter(s=>s.pulse);
+  if(aiScored.length>0){
+    const dist=[0,0,0,0];
+    aiScored.forEach(s=>dist[s.pulse.value]++);
+    const bySignal={ev:[],am:[],en:[]};
+    aiScored.forEach(s=>bySignal[s.signal].push(s));
+
+    html+=`<div style="margin-top:14px;padding:14px;background:var(--bg3);border:1px solid var(--brd);border-radius:var(--r)">
+      <div style="font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-family:'Volvo Novum',sans-serif;color:var(--acc);margin-bottom:8px">AI adoption pulse · ${aiScored.length} skills</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        ${AI_PULSE_LABELS.map((l,i)=>`<div style="padding:4px 10px;border-radius:4px;font-size:12.5px;font-weight:500;background:var(--bg4);color:var(--txt2)">${l}: <strong style="color:var(--txt)">${dist[i]}</strong></div>`).join('')}
+      </div>
+      ${['ev','am','en'].map(sig=>{const arr=bySignal[sig];if(!arr.length)return'';const sd=[0,0,0,0];arr.forEach(s=>sd[s.pulse.value]++);return`<div style="font-size:11.5px;color:var(--txt3);margin-top:4px"><span style="color:${AI_SIGNAL_STYLES[sig].col};font-weight:600">${AI_SIGNAL_LABELS[sig]}:</span> ${sd.map((c,i)=>c>0?AI_PULSE_LABELS[i].split(' ')[0]+' '+c:'').filter(Boolean).join(' · ')}</div>`;}).join('')}
+    </div>`;
+  }
+
+  // Priority focus areas — max 3, bias toward gaps first then aspirational
+  const priorities=[];
+  gaps.forEach(([k,v])=>{
+    const skill=SKILLS_DATA.find(s=>s.name===k);
+    const lv=skill?.levels[(v.level||globalLevel)-1];
+    const ai=AI_SIGNALS[k]||'am';
+    priorities.push({name:k,type:'gap',disc:skill?.discipline,ai,
+      why:`Gap — at ${PROF_LABELS[v.currentProf]}, expected ${PROF_LABELS[lv?.prof_expected||0]} for ${LEVEL_THEMES[(v.level||globalLevel)-1]?.name||'your level'}.`,
+      note:v.notes,ai_signal:AI_SIGNAL_LABELS[ai]});
+  });
+
+  if(html&&priorities.length>0){
+    html+=`<div class="sum-action-area"><div class="sum-action-title">Suggested focus areas — bring these to your development conversation</div>`;
+    priorities.slice(0,3).forEach(p=>{
+      const ais=AI_SIGNAL_STYLES[p.ai];
+      html+=`<div class="sum-priority-card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+          <div class="sum-priority-name">${p.name}</div>
+          <div style="font-size:11px;padding:1px 5px;border-radius:2px;font-family:'Volvo Novum',sans-serif;font-weight:600;background:${ais.bg};color:${ais.col};border:1px solid ${ais.brd}">${p.ai_signal}</div>
+          <div style="font-size:11px;padding:1px 5px;border-radius:2px;font-family:'Volvo Novum',sans-serif;background:rgba(255,100,100,.12);color:#cc3333;border:1px solid rgba(255,100,100,.2)">Gap</div>
+        </div>
+        <div class="sum-priority-why">${p.why}</div>
+        ${p.note?`<div class="sum-priority-note">Your note: "${p.note}"</div>`:''}
+      </div>`;
+    });
+    html+='</div>';
+  }
+
+  // By discipline breakdown — foundation first, then specialist
+  ['generalist', activeDisc].forEach(disc=>{
+    const discAssessed=assessed.filter(([k])=>SKILLS_DATA.find(s=>s.name===k&&s.discipline===disc));
+    if(discAssessed.length===0)return;
+    html+=`<div class="sum-disc-section"><div class="sum-disc-label" style="color:${DISC_COLORS[disc]}">${DISC_LABELS[disc]}</div>`;
+    discAssessed.forEach(([k,v])=>{
+      const skill=SKILLS_DATA.find(s=>s.name===k);
+      const lv=skill?.levels[(v.level||globalLevel)-1];
+      const floor=lv?.prof_expected||0;
+      const isGap=floor>0&&v.currentProf<floor;
+      const isStrong=floor>0&&v.currentProf>floor;
+      const statusTag=isGap
+        ?`<span style="font-size:11px;padding:1px 5px;border-radius:2px;font-family:'Volvo Novum',sans-serif;background:rgba(240,168,74,.15);color:var(--lvl3);border:1px solid rgba(240,168,74,.3)">Developing</span>`
+        :isStrong
+          ?`<span style="font-size:11px;padding:1px 5px;border-radius:2px;font-family:'Volvo Novum',sans-serif;background:var(--p-adv-s);color:var(--p-adv);border:1px solid var(--p-adv-b)">Strength</span>`
+          :floor>0
+            ?`<span style="font-size:11px;padding:1px 5px;border-radius:2px;font-family:'Volvo Novum',sans-serif;background:var(--p-int-s);color:var(--p-int);border:1px solid var(--p-int-b)">Meeting expectations</span>`
+            :`<span style="font-size:11px;padding:1px 5px;border-radius:2px;font-family:'Volvo Novum',sans-serif;background:var(--bg4);color:var(--txt3);border:1px solid var(--brd)">No floor set</span>`;
+      const aiPulse=getAIPulse(k);
+      const aiTag=aiPulse?`<span style="font-size:11px;padding:1px 5px;border-radius:2px;font-family:'Volvo Novum',sans-serif;background:${aiPulse.value>=2?'rgba(37,99,235,.1)':'rgba(100,100,120,.1)'};color:${aiPulse.value>=2?'#2563eb':'var(--txt3)'};border:1px solid ${aiPulse.value>=2?'rgba(37,99,235,.25)':'rgba(100,100,120,.25)'}">AI: ${aiPulse.label.split(' ').slice(0,2).join(' ')}</span>`:'';
+      html+=`<div class="sum-skill-row">
+        <div class="sum-skill-name">${k}</div>
+        <div class="sum-skill-gap">
+          ${floor>0?`<span class="sum-badge ${PROF_CLASSES[floor]}" style="opacity:.7">Expected: ${PROF_LABELS[floor]}</span>`:''}
+          <span class="sum-arrow">·</span>
+          <span class="sum-badge ${PROF_CLASSES[v.currentProf]}">You: ${PROF_LABELS[v.currentProf]}</span>
+          ${statusTag}
+          ${aiTag}
+        </div>
+        ${v.currentProf>=3?`<div style="font-size:12px;color:${v.evidenceMode==='no-opportunity'?'#8a5d10':v.evidence?'var(--txt2)':'var(--p-beg)'};margin-top:2px;padding-left:2px;font-style:italic">${v.evidenceMode==='no-opportunity'?'⏸ No recent opportunity to practise this skill':v.evidence?`Evidence: "${v.evidence}"`:'⚠ No evidence provided for this rating'}</div>`:''}
+      </div>`;
+    });
+    html+='</div>';
+  });
+
+  container.innerHTML=html;
+}
+
+
+function generateDoc(){
+  if(typeof docx==='undefined'){
+    alert('Document library not loaded. Please check your internet connection and try again.');
+    return;
+  }
+  const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,
+    HeadingLevel,AlignmentType,BorderStyle,WidthType,ShadingType,LevelFormat} = docx;
+
+  const name=document.getElementById('designer-name')?.value||'[Designer name]';
+  const date=document.getElementById('conv-date')?.value||new Date().toISOString().split('T')[0];
+  const cycle=''; // cycle field removed
+  const disc=DISC_LABELS[activeDisc];
+  const levelName=LEVEL_THEMES[globalLevel-1]?.name||'[Level not set]';
+
+  const assessed=Object.entries(assessments).filter(([k,v])=>v.currentProf);
+  const gaps=assessed.filter(([k,v])=>{
+    const skill=SKILLS_DATA.find(s=>s.name===k);
+    const lv=skill?.levels[(v.level||globalLevel)-1];
+    return lv&&lv.prof_expected>0&&v.currentProf<lv.prof_expected;
+  });
+  const priorities=gaps.slice(0,3);
+
+  const brd={style:BorderStyle.SINGLE,size:4,color:'CCCCCC'};
+  const borders={top:brd,bottom:brd,left:brd,right:brd};
+  const cellPad={top:80,bottom:80,left:120,right:120};
+  const W=9026; // A4 content width
+
+  // Helper
+  const h=(text,lvl)=>new Paragraph({heading:lvl,children:[new TextRun({text,font:'Arial',bold:true})]});
+  const p=(text,opts={})=>new Paragraph({spacing:{after:120},children:[new TextRun({text,font:'Arial',size:22,...opts})]});
+  const spacer=()=>new Paragraph({spacing:{after:160},children:[new TextRun('')]});
+  const label=(text)=>new Paragraph({spacing:{after:60},children:[new TextRun({text,font:'Arial',size:18,color:'666666',bold:true})]});
+
+  const profLabel={0:'—',1:'Beginner',2:'Intermediate',3:'Advanced',4:'Expert'};
+  const signalLabel={ev:'Evolves with AI',am:'Amplified by AI',en:'Enduring'};
+
+  // Build skills table rows
+  const headerCells=[
+    new TableCell({borders,shading:{fill:'1a3fa8',type:ShadingType.CLEAR},width:{size:2200,type:WidthType.DXA},margins:cellPad,
+      children:[new Paragraph({children:[new TextRun({text:'Skill',font:'Arial',size:20,bold:true,color:'FFFFFF'})]})]}),
+    new TableCell({borders,shading:{fill:'1a3fa8',type:ShadingType.CLEAR},width:{size:1000,type:WidthType.DXA},margins:cellPad,
+      children:[new Paragraph({children:[new TextRun({text:'Level',font:'Arial',size:20,bold:true,color:'FFFFFF'})]})]}),
+    new TableCell({borders,shading:{fill:'1a3fa8',type:ShadingType.CLEAR},width:{size:1100,type:WidthType.DXA},margins:cellPad,
+      children:[new Paragraph({children:[new TextRun({text:'Expected',font:'Arial',size:20,bold:true,color:'FFFFFF'})]})]}),
+    new TableCell({borders,shading:{fill:'1a3fa8',type:ShadingType.CLEAR},width:{size:1200,type:WidthType.DXA},margins:cellPad,
+      children:[new Paragraph({children:[new TextRun({text:'Self-assessed',font:'Arial',size:20,bold:true,color:'FFFFFF'})]})]})
+  ];
+  headerCells.push(
+    new TableCell({borders,shading:{fill:'1a3fa8',type:ShadingType.CLEAR},width:{size:1400,type:WidthType.DXA},margins:cellPad,
+      children:[new Paragraph({children:[new TextRun({text:'AI signal',font:'Arial',size:20,bold:true,color:'FFFFFF'})]})]}),
+    new TableCell({borders,shading:{fill:'1a3fa8',type:ShadingType.CLEAR},width:{size:1326,type:WidthType.DXA},margins:cellPad,
+      children:[new Paragraph({children:[new TextRun({text:'AI pulse',font:'Arial',size:20,bold:true,color:'FFFFFF'})]})]})
+  );
+  const skillRows=[new TableRow({tableHeader:true,children:headerCells})];
+
+  assessed.forEach(([k,v])=>{
+    const skill=SKILLS_DATA.find(s=>s.name===k);
+    const lv=skill?.levels[(v.level||globalLevel)-1];
+    const floor=lv?.prof_expected||0;
+    const isGap=floor>0&&v.currentProf<floor;
+    const isStrong=floor>0&&v.currentProf>floor;
+    const statusColor=isGap?'C47A20':isStrong?'1a5fa8':'1a6634';
+    const rowFill=isGap?'FFF4F1':isStrong?'EEF4FF':'F5FDF7';
+    const aiPulse=getAIPulse(k);
+    const aiText=aiPulse?aiPulse.label:'—';
+    const aiColor=aiPulse?(aiPulse.value>=2?'1a5fa8':'666666'):'999999';
+    const rowCells=[
+      new TableCell({borders,shading:{fill:rowFill,type:ShadingType.CLEAR},width:{size:2200,type:WidthType.DXA},margins:cellPad,
+        children:[new Paragraph({children:[new TextRun({text:k,font:'Arial',size:20,bold:true})]})]}),
+      new TableCell({borders,shading:{fill:rowFill,type:ShadingType.CLEAR},width:{size:1000,type:WidthType.DXA},margins:cellPad,
+        children:[new Paragraph({children:[new TextRun({text:LEVEL_THEMES[v.level-1]?.name||'—',font:'Arial',size:20})]})]}),
+      new TableCell({borders,shading:{fill:rowFill,type:ShadingType.CLEAR},width:{size:1100,type:WidthType.DXA},margins:cellPad,
+        children:[new Paragraph({children:[new TextRun({text:profLabel[floor],font:'Arial',size:20})]})]}),
+      new TableCell({borders,shading:{fill:rowFill,type:ShadingType.CLEAR},width:{size:1200,type:WidthType.DXA},margins:cellPad,
+        children:[new Paragraph({children:[new TextRun({text:profLabel[v.currentProf]+(isGap?' → developing':isStrong?' (strength)':''),font:'Arial',size:20,color:statusColor,bold:false})]})]})
+    ];
+    rowCells.push(
+      new TableCell({borders,shading:{fill:rowFill,type:ShadingType.CLEAR},width:{size:1400,type:WidthType.DXA},margins:cellPad,
+        children:[new Paragraph({children:[new TextRun({text:signalLabel[AI_SIGNALS[k]||'am'],font:'Arial',size:20})]})]}),
+      new TableCell({borders,shading:{fill:rowFill,type:ShadingType.CLEAR},width:{size:1326,type:WidthType.DXA},margins:cellPad,
+        children:[new Paragraph({children:[new TextRun({text:aiText,font:'Arial',size:20,color:aiColor,bold:aiPulse&&aiPulse.value>=2})]})]})
+    );
+    skillRows.push(new TableRow({children:rowCells}));
+    const colSpan=6;
+    if(v.currentProf>=3){
+      const evText=v.evidenceMode==='no-opportunity'?'[No recent opportunity to practise this skill]':v.evidence||'[No evidence provided]';
+      const evColor=v.evidenceMode==='no-opportunity'?'8a5d10':v.evidence?'333333':'CC3300';
+      skillRows.push(new TableRow({children:[
+        new TableCell({borders,shading:{fill:'F9F7FC',type:ShadingType.CLEAR},width:{size:2400,type:WidthType.DXA},margins:cellPad,columnSpan:colSpan,
+          children:[new Paragraph({children:[
+            new TextRun({text:'Evidence: ',font:'Arial',size:18,bold:true,color:'5a3a8a'}),
+            new TextRun({text:evText,font:'Arial',size:18,color:evColor,italics:!v.evidence})
+          ]})]
+        })
+      ]}));
+    }
+  });
+
+  // Build priority rows
+  const priorityContent=[];
+  if(priorities.length>0){
+    priorityContent.push(h('Suggested focus areas',HeadingLevel.HEADING_2));
+    priorityContent.push(p('Maximum three priorities agreed between designer and manager. These become the focus for the next One Rhythm planning increment.',{color:'666666',size:20}));
+    priorityContent.push(spacer());
+    priorities.forEach(([k,v],i)=>{
+      const skill=SKILLS_DATA.find(s=>s.name===k);
+      const lv=skill?.levels[(v.level||globalLevel)-1];
+      const floor=lv?.prof_expected||0;
+      priorityContent.push(new Paragraph({spacing:{after:60},children:[new TextRun({text:`Priority ${i+1}: ${k}`,font:'Arial',size:24,bold:true})]}));
+      priorityContent.push(p(`Gap: at ${profLabel[v.currentProf]}, expected ${profLabel[floor]} for ${LEVEL_THEMES[v.level-1]?.name||'this level'}.`,{color:'CC3300',size:20}));
+      priorityContent.push(p(`AI signal: ${signalLabel[AI_SIGNALS[k]||'am']}`,{color:'555555',size:20}));
+      if(v.notes){priorityContent.push(p(`Notes: ${v.notes}`,{color:'333333',size:20,italics:true}));}
+      if(v.evidence){priorityContent.push(p(`Evidence: ${v.evidence}`,{color:'5a3a8a',size:20,italics:true}));}
+      priorityContent.push(spacer());
+      priorityContent.push(new Table({width:{size:W,type:WidthType.DXA},columnWidths:[2400,6626],rows:[
+        new TableRow({children:[
+          new TableCell({borders,shading:{fill:'F0F4FF',type:ShadingType.CLEAR},width:{size:2400,type:WidthType.DXA},margins:cellPad,
+            children:[new Paragraph({children:[new TextRun({text:'What progress looks like',font:'Arial',size:20,bold:true,color:'1a3fa8'})]})]
+          }),
+          new TableCell({borders,width:{size:6626,type:WidthType.DXA},margins:cellPad,
+            children:[new Paragraph({children:[new TextRun({text:'[To be agreed in conversation]',font:'Arial',size:20,color:'999999',italics:true})]})]
+          })
+        ]}),
+        new TableRow({children:[
+          new TableCell({borders,shading:{fill:'F0F4FF',type:ShadingType.CLEAR},width:{size:2400,type:WidthType.DXA},margins:cellPad,
+            children:[new Paragraph({children:[new TextRun({text:'Specific action',font:'Arial',size:20,bold:true,color:'1a3fa8'})]})]
+          }),
+          new TableCell({borders,width:{size:6626,type:WidthType.DXA},margins:cellPad,
+            children:[new Paragraph({children:[new TextRun({text:'[To be agreed in conversation]',font:'Arial',size:20,color:'999999',italics:true})]})]
+          })
+        ]}),
+        new TableRow({children:[
+          new TableCell({borders,shading:{fill:'F0F4FF',type:ShadingType.CLEAR},width:{size:2400,type:WidthType.DXA},margins:cellPad,
+            children:[new Paragraph({children:[new TextRun({text:'Support needed',font:'Arial',size:20,bold:true,color:'1a3fa8'})]})]
+          }),
+          new TableCell({borders,width:{size:6626,type:WidthType.DXA},margins:cellPad,
+            children:[new Paragraph({children:[new TextRun({text:'[To be agreed in conversation]',font:'Arial',size:20,color:'999999',italics:true})]})]
+          })
+        ]}),
+        new TableRow({children:[
+          new TableCell({borders,shading:{fill:'F0F4FF',type:ShadingType.CLEAR},width:{size:2400,type:WidthType.DXA},margins:cellPad,
+            children:[new Paragraph({children:[new TextRun({text:'Check-in date',font:'Arial',size:20,bold:true,color:'1a3fa8'})]})]
+          }),
+          new TableCell({borders,width:{size:6626,type:WidthType.DXA},margins:cellPad,
+            children:[new Paragraph({children:[new TextRun({text:'[4–6 weeks after conversation]',font:'Arial',size:20,color:'999999',italics:true})]})]
+          })
+        ]})
+      ]}));
+      priorityContent.push(spacer());
+    });
+  }
+
+  const doc=new Document({
+    styles:{
+      default:{document:{run:{font:'Arial',size:22}}},
+      paragraphStyles:[
+        {id:'Heading1',name:'Heading 1',basedOn:'Normal',next:'Normal',quickFormat:true,
+          run:{size:36,bold:true,font:'Arial',color:'0f1117'},
+          paragraph:{spacing:{before:360,after:200},outlineLevel:0}},
+        {id:'Heading2',name:'Heading 2',basedOn:'Normal',next:'Normal',quickFormat:true,
+          run:{size:26,bold:true,font:'Arial',color:'1a3fa8'},
+          paragraph:{spacing:{before:280,after:120},outlineLevel:1}},
+      ]
+    },
+    numbering:{config:[
+      {reference:'bullets',levels:[{level:0,format:LevelFormat.BULLET,text:'•',alignment:AlignmentType.LEFT,
+        style:{paragraph:{indent:{left:720,hanging:360}}}}]}
+    ]},
+    sections:[{
+      properties:{page:{size:{width:11906,height:16838},margin:{top:1200,right:1200,bottom:1200,left:1200}}},
+      children:[
+        new Paragraph({spacing:{after:80},children:[
+          new TextRun({text:'VOLVO GROUP · DxD FUNCTION',font:'Arial',size:16,color:'888888',bold:true})
+        ]}),
+        h('Performance Development Record',HeadingLevel.HEADING_1),
+        new Table({width:{size:W,type:WidthType.DXA},columnWidths:[2200,2600,2200,2026],rows:[
+          new TableRow({children:[
+            new TableCell({borders,shading:{fill:'F7F8FA',type:ShadingType.CLEAR},width:{size:2200,type:WidthType.DXA},margins:cellPad,children:[new Paragraph({children:[new TextRun({text:'Designer',font:'Arial',size:18,bold:true,color:'555555'})]})]}),
+            new TableCell({borders,width:{size:2600,type:WidthType.DXA},margins:cellPad,children:[new Paragraph({children:[new TextRun({text:name,font:'Arial',size:22,bold:true})]})]}),
+            new TableCell({borders,shading:{fill:'F7F8FA',type:ShadingType.CLEAR},width:{size:2200,type:WidthType.DXA},margins:cellPad,children:[new Paragraph({children:[new TextRun({text:'Date',font:'Arial',size:18,bold:true,color:'555555'})]})]}),
+            new TableCell({borders,width:{size:2026,type:WidthType.DXA},margins:cellPad,children:[new Paragraph({children:[new TextRun({text:date,font:'Arial',size:22})]})]}),
+          ]}),
+          new TableRow({children:[
+            new TableCell({borders,shading:{fill:'F7F8FA',type:ShadingType.CLEAR},width:{size:2200,type:WidthType.DXA},margins:cellPad,children:[new Paragraph({children:[new TextRun({text:'Discipline',font:'Arial',size:18,bold:true,color:'555555'})]})]}),
+            new TableCell({borders,width:{size:2600,type:WidthType.DXA},margins:cellPad,children:[new Paragraph({children:[new TextRun({text:disc,font:'Arial',size:22})]})]}),
+            new TableCell({borders,shading:{fill:'F7F8FA',type:ShadingType.CLEAR},width:{size:2200,type:WidthType.DXA},margins:cellPad,children:[new Paragraph({children:[new TextRun({text:'Planning cycle',font:'Arial',size:18,bold:true,color:'555555'})]})]}),
+            new TableCell({borders,width:{size:2026,type:WidthType.DXA},margins:cellPad,children:[new Paragraph({children:[new TextRun({text:cycle,font:'Arial',size:22})]})]}),
+          ]})
+        ]}),
+        spacer(),
+        h('Skills self-assessment',HeadingLevel.HEADING_2),
+        p(`${assessed.length} skills assessed · ${gaps.length} gap${gaps.length!==1?'s':''} vs expected floor`,{color:'666666',size:20}),
+        spacer(),
+        new Table({width:{size:W,type:WidthType.DXA},columnWidths:[2400,1200,1300,1400,1400,1326],rows:skillRows}),
+        spacer(),
+        spacer(),
+        ...priorityContent,
+        h('AI adoption pulse',HeadingLevel.HEADING_2),
+        ...(function(){
+          const aiScored=assessed.map(([k,v])=>({name:k,pulse:getAIPulse(k),signal:AI_SIGNALS[k]||'am'})).filter(s=>s.pulse);
+          if(aiScored.length===0)return [p('No AI adoption pulse completed yet.',{color:'666666',size:20,italics:true})];
+          const dist=[0,0,0,0];
+          aiScored.forEach(s=>dist[s.pulse.value]++);
+          const rows=[];
+          rows.push(p(`${aiScored.length} skills rated. Distribution: ${AI_PULSE_LABELS.map((l,i)=>`${l}: ${dist[i]}`).join(' · ')}`,{size:20}));
+          const central=aiScored.filter(s=>s.pulse.value>=2).map(s=>s.name);
+          const notYet=aiScored.filter(s=>s.pulse.value===0).map(s=>s.name);
+          if(central.length)rows.push(p(`AI becoming part of / central to workflow: ${central.join(', ')}`,{color:'1a5fa8',size:20}));
+          if(notYet.length)rows.push(p(`Not yet part of workflow: ${notYet.join(', ')}`,{color:'666666',size:20}));
+          rows.push(spacer());
+          rows.push(new Table({width:{size:W,type:WidthType.DXA},columnWidths:[3000,6026],rows:[
+            new TableRow({children:[
+              new TableCell({borders,shading:{fill:'EEF5FF',type:ShadingType.CLEAR},width:{size:3000,type:WidthType.DXA},margins:cellPad,children:[new Paragraph({children:[new TextRun({text:'AI integrated into workflow',font:'Arial',size:20,bold:true,color:'1a5fa8'})]})]}),
+              new TableCell({borders,width:{size:6026,type:WidthType.DXA},margins:{...cellPad,top:160,bottom:160},children:[new Paragraph({children:[new TextRun({text:central.join(', ')||'—',font:'Arial',size:20})]})]})
+            ]}),
+            new TableRow({children:[
+              new TableCell({borders,shading:{fill:'EEF5FF',type:ShadingType.CLEAR},width:{size:3000,type:WidthType.DXA},margins:cellPad,children:[new Paragraph({children:[new TextRun({text:'Not yet in workflow',font:'Arial',size:20,bold:true,color:'1a5fa8'})]})]}),
+              new TableCell({borders,width:{size:6026,type:WidthType.DXA},margins:{...cellPad,top:160,bottom:160},children:[new Paragraph({children:[new TextRun({text:notYet.join(', ')||'—',font:'Arial',size:20})]})]})
+            ]}),
+            new TableRow({children:[
+              new TableCell({borders,shading:{fill:'EEF5FF',type:ShadingType.CLEAR},width:{size:3000,type:WidthType.DXA},margins:cellPad,children:[new Paragraph({children:[new TextRun({text:'Discussion notes',font:'Arial',size:20,bold:true,color:'1a5fa8'})]})]}),
+              new TableCell({borders,width:{size:6026,type:WidthType.DXA},margins:{...cellPad,top:160,bottom:160},children:[new Paragraph({children:[new TextRun({text:'',font:'Arial',size:20})]})]})
+            ]})
+          ]}));
+          return rows;
+        })(),
+        spacer(),
+        spacer(),
+        new Paragraph({spacing:{after:60},children:[new TextRun({text:'Notes from the conversation',font:'Arial',size:26,bold:true,color:'1a3fa8'})]}),
+        p('Space for notes captured during the development conversation by manager or designer.',{color:'666666',size:20}),
+        spacer(),
+        new Table({width:{size:W,type:WidthType.DXA},columnWidths:[W],rows:[
+          new TableRow({children:[
+            new TableCell({borders,width:{size:W,type:WidthType.DXA},margins:{top:400,bottom:400,left:160,right:160},
+              children:[new Paragraph({children:[new TextRun({text:'',font:'Arial',size:22})]}),
+                        new Paragraph({children:[new TextRun({text:'',font:'Arial',size:22})]}),
+                        new Paragraph({children:[new TextRun({text:'',font:'Arial',size:22})]})]}),
+          ]})
+        ]}),
+        spacer(),
+        new Paragraph({children:[new TextRun({text:`Generated ${new Date().toLocaleDateString('en-GB')} · Volvo Group DxD Function · Performance Development Guide`,font:'Arial',size:16,color:'AAAAAA'})]}),
+      ]
+    }]
+  });
+
+  Packer.toBlob(doc).then(blob=>{
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    const safeName=name.replace(/[^a-zA-Z0-9]/g,'-');
+    a.download=`development-record-${safeName}-${date}.docx`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }).catch(err=>{
+    console.error(err);
+    alert('Could not generate document. Error: '+err.message);
+  });
+}
+
+function exportJSON(){
+  const name=document.getElementById('designer-name')?.value||'Designer';
+  const date=document.getElementById('conv-date')?.value||new Date().toISOString().split('T')[0];
+  const data={
+    name:name,
+    discipline:activeDisc,
+    level:globalLevel,
+    date:date,
+    assessments:assessments
+  };
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`self-assessment-${name.replace(/[^a-zA-Z0-9]/g,'-')}-${date}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+buildSidebar();
+buildGlobalLevelPicker();
+</script>
+</vcdk-theme-provider>
+</body>
+</html>
